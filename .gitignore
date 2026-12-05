@@ -1,0 +1,39 @@
+# --- Dados baixados/gerados pelos scripts (pesados, reproduzíveis) ---
+# make download  -> data/raw/   (~25 GB de microdados INSS + extraídos)
+# make pipeline  -> data/clean/ (parquets por competência, staging DuckDB)
+data/raw/
+data/clean/
+
+# Salvaguarda: microdados/arquivos intermediários em qualquer outro lugar
+*.zip
+*.xlsx
+*.xls
+*.parquet
+*.duckdb
+*.duckdb.wal
+*.part
+*.extraido
+*.log
+# .txt e .xml só são microdados dentro de data/raw (já ignorado acima)
+
+# --- Ambientes e builds ---
+.venv/
+node_modules/
+dashboard/dist/
+*.tsbuildinfo
+.netlify/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# --- Sistema / editor / segredos ---
+.DS_Store
+.env
+.env.*
+.vscode/
+.idea/
+
+# Versionado de propósito (leve, o Netlify não roda o pipeline):
+#   dashboard/public/data/*.json  (agregados com supressão n<10, ~1,2 MB)
+#   dashboard/public/data/br_uf.geojson (malha IBGE, ~110 KB; make geo)
+#   data/reference/*.csv

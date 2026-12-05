@@ -1,0 +1,22 @@
+# Deploy estático do dashboard (SPA). O pipeline Python NÃO roda no Netlify:
+# os JSONs em dashboard/public/data são gerados localmente (make pipeline) e
+# enviados junto com o código.
+[build]
+  base    = "dashboard"
+  command = "npm ci && npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# Qualquer rota cai no index.html (o app usa só ?query, mas fica seguro).
+[[redirects]]
+  from   = "/*"
+  to     = "/index.html"
+  status = 200
+
+# Dados mudam só a cada rodada do pipeline: cache curto, revalidado.
+[[headers]]
+  for = "/data/*"
+  [headers.values]
+    Cache-Control = "public, max-age=3600, must-revalidate"
